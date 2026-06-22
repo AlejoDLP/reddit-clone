@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+
+@layer base {
+    button,
+    a,
+    input,
+    textarea,
+    select {
+        transition-property:
+            background-color, border-color, color, fill, stroke, opacity,
+            box-shadow, transform;
+        transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+        transition-duration: 150ms;
+    }
+}
+
+/* Fira Code con ligaduras */
+code,
+pre {
+    font-family: 'Fira Code', ui-monospace, monospace;
+    font-feature-settings: 'liga', 'calt', 'dlig';
+    font-variant-ligatures: common-ligatures discretionary-ligatures;
+}
+
+/* ───── Markdown content ───── */
+.markdown-content {
+    @apply text-sm leading-relaxed;
+}
+
+/* Títulos */
+.markdown-content h1 {
+    @apply text-2xl font-bold;
+}
+.markdown-content h2 {
+    @apply text-xl font-semibold;
+}
+.markdown-content h3 {
+    @apply text-lg font-medium;
+}
+
+/* Listas – restablecer los estilos que Tailwind elimina */
+.markdown-content ul {
+    @apply list-disc pl-6;
+}
+.markdown-content ol {
+    @apply list-decimal pl-6;
+}
+
+/* Código en línea */
+.markdown-content code {
+    @apply bg-gray-200 dark:bg-neutral-700 px-1 py-0.5 rounded text-sm;
+}
+
+/* Bloques de código */
+.markdown-content pre {
+    @apply bg-gray-100 dark:bg-neutral-800 p-3 rounded-lg overflow-x-auto;
+}
+.markdown-content pre code {
+    @apply bg-transparent p-0;
+}
+
+/* Enlaces */
+.markdown-content a {
+    @apply text-orange-500 underline hover:text-orange-400;
+}
+
+/* Cita */
+.markdown-content blockquote {
+    @apply border-l-4 border-orange-500 pl-4 italic;
+}
+
+/* Línea horizontal */
+.markdown-content hr {
+    @apply border-gray-300 dark:border-gray-600;
+}
